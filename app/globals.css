@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f7ff;
+  --foreground: #10213a;
+  --card: rgba(255, 255, 255, 0.78);
+  --card-strong: #ffffff;
+  --border: rgba(94, 123, 255, 0.14);
+  --muted: #5f6f90;
+  --primary: #3457eb;
+  --primary-strong: #1d2f99;
+  --accent: #13c6b3;
+  --accent-soft: #dffff7;
+  --warm: #ffe2aa;
+  --shadow: 0 24px 60px rgba(42, 60, 120, 0.14);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sora);
+  --font-mono: var(--font-ibm-plex-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(91, 126, 255, 0.24), transparent 28%),
+    radial-gradient(circle at top right, rgba(19, 198, 179, 0.18), transparent 24%),
+    linear-gradient(180deg, #f9fbff 0%, #eef3ff 56%, #f5f8ff 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sora), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(52, 87, 235, 0.18);
+}
+
+.shell-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.mesh-panel {
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.7)),
+    linear-gradient(135deg, rgba(52, 87, 235, 0.08), rgba(19, 198, 179, 0.08));
+}
+
+.text-muted {
+  color: var(--muted);
 }
